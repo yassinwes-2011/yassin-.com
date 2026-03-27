@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>متابعة الالتزام</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f6f8;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 {
+        color: #2c7a7b;
+    }
+    .counter {
+        font-size: 40px;
+        margin: 20px;
+        color: #2d3748;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+    }
+    .good {
+        background: #38a169;
+        color: white;
+    }
+    .reset {
+        background: #e53e3e;
+        color: white;
+    }
+    .dates {
+        margin-top: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+    }
+    .ayah {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #2b6cb0;
+    }
+</style>
+</head>
+<body>
+
+<h1>متابعة الأيام الصالحة 🤍</h1>
+
+<div class="counter" id="count">0 يوم</div>
+
+<button class="good" onclick="addDay()">✔ يوم التزام</button>
+<button class="reset" onclick="resetDays()">❌ حصل تقصير</button>
+
+<div class="ayah" id="ayah"></div>
+
+<div class="dates">
+    <h3>📅 التواريخ:</h3>
+    <ul id="dateList"></ul>
+</div>
+
+<script>
+let count = localStorage.getItem("count") || 0;
+let dates = JSON.parse(localStorage.getItem("dates")) || [];
+
+const ayat = [
+"إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ",
+"وَاللَّهُ يُحِبُّ الْمُحْسِنِينَ",
+"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا"
+];
+
+function updateUI() {
+    document.getElementById("count").innerText = count + " يوم";
+    
+    let list = document.getElementById("dateList");
+    list.innerHTML = "";
+    dates.forEach(d => {
+        let li = document.createElement("li");
+        li.innerText = d;
+        list.appendChild(li);
+    });
+
+    // آية عشوائية
+    let randomAyah = ayat[Math.floor(Math.random() * ayat.length)];
+    document.getElementById("ayah").innerText = randomAyah;
+}
+
+function addDay() {
+    let today = new Date().toLocaleDateString('ar-EG');
+    if (!dates.includes(today)) {
+        count++;
+        dates.push(today);
+        saveData();
+        updateUI();
+    }
+}
+
+function resetDays() {
+    count = 0;
+    dates = [];
+    saveData();
+    updateUI();
+}
+
+function saveData() {
+    localStorage.setItem("count", count);
+    localStorage.setItem("dates", JSON.stringify(dates));
+}
+
+updateUI();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>رحلتي مع الالتزام</title>
+
+<style>
+body {
+    font-family: "Cairo", sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    margin: 0;
+}
+
+.container {
+    padding: 30px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+.counter {
+    font-size: 60px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+button {
+    background: #00c9a7;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00a88a;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+.date {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.ayah {
+    font-size: 20px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>رحلتي مع الالتزام 🤍</h1>
+
+    <div class="card">
+        <div>عدد الأيام بدون معصية:</div>
+        <div class="counter" id="days">0</div>
+        <button onclick="increaseDay()">✔️ يوم نظيف</button>
+        <button onclick="resetDays()">❌ إعادة</button>
+    </div>
+
+    <div class="card">
+        <div class="date" id="gregorian"></div>
+        <div class="date" id="hijri"></div>
+    </div>
+
+    <div class="card">
+        <div>آية اليوم:</div>
+        <div class="ayah" id="ayah"></div>
+    </div>
+</div>
+
+<script>
+// تخزين الأيام
+let days = localStorage.getItem("cleanDays") || 0;
+document.getElementById("days").innerText = days;
+
+// زيادة يوم
+function increaseDay() {
+    days++;
+    localStorage.setItem("cleanDays", days);
+    document.getElementById("days").innerText = days;
+}
+
+// إعادة العداد
+function resetDays() {
+    days = 0;
+    localStorage.setItem("cleanDays", days);
+    document.getElementById("days").innerText = days;
+}
+
+// عرض التاريخ الميلادي
+let today = new Date();
+document.getElementById("gregorian").innerText =
+    "التاريخ الميلادي: " + today.toLocaleDateString("ar-EG");
+
+// تحويل إلى هجري (تقريبي باستخدام Intl)
+let hijriDate = new Intl.DateTimeFormat('ar-TN-u-ca-islamic', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+}).format(today);
+
+document.getElementById("hijri").innerText =
+    "التاريخ الهجري: " + hijriDate;
+
+// آيات تشجيعية
+let ayat = [
+    "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+    "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا",
+    "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",
+    "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    "وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ"
+];
+
+// اختيار آية عشوائية
+let randomAyah = ayat[Math.floor(Math.random() * ayat.length)];
+document.getElementById("ayah").innerText = randomAyah;
+
+</script>
+
+</body>
+</html>
